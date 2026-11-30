@@ -24,7 +24,8 @@
       desc: ['인스타그램 돋보기(탐색 탭) 노출에 최적화된 콘텐츠를 제작 및 업로드하여', '다양한 타깃에게 빠르고 자연스러운 확산(Spread)을 이끌어냅니다.'],
       checks: [['게재 지면', '인스타그램 페이지, 탐색 탭'], ['게재 조건', '카드뉴스, 릴스 형식으로 업로드']],
       cols: ['유머페이지(돋보기 페이지)'],
-      rows: [{ k: '최소수량', v: '1건' }, { k: '비용(부가세 별도)', v: '25만원' }, { sub: '추가 수량(1건)', v: '25만원' },
+      /* 단가는 assets/prices.js (PRICES.explore) 에서 가져온다. 유머페이지 상품소개서와 같은 값. */
+      rows: [{ k: '최소수량', v: window.PRICES.explore.publish.min }, { k: '비용(부가세 별도)', v: window.PRICES.explore.publish.price }, { sub: '추가 수량(1건)', v: window.PRICES.explore.publish.add },
         { group: '업무진행', rows: [{ sub: '리스트 전달', v: 'V' }, { sub: '콘텐츠 제작', v: '별도' }, { sub: '게시물 발행', v: 'V' }, { sub: '모니터링 & 결과보고', v: 'V' }] }],
       notes: ['카드뉴스, 릴스 형태로 콘텐츠 전달 시 업로드가 가능합니다.', '콘텐츠 제작 비용은 별도로 발생합니다.']
     },
