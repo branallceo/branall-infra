@@ -74,9 +74,12 @@
       ['b1', '뷰티', '후기 + 구매처형', '27만'], ['b2', '뷰티', '사용 후기형', '13만'], ['b3', '뷰티', '추천 요청형', '9.8만'],
       ['b4', '뷰티', '정보 공유형', '6.5만'], ['f1', '패션', '질문형', '4.2만'], ['b5', '뷰티', '후기 + 정보형', '2.5만'],
       ['f2', '패션', '질문 + 댓글형', '2.0만'], ['b6', '육아 · 건강', '고민 공유형', '1.9만'], ['j1', '주얼리', '공감 · 고민형', '1.5만'],
-      ['f3', '패션', '일상 후기형', '1.3만'], ['j2', '주얼리', '의견 묻기형', '1.3만'], ['f4', '패션', '브랜드 소개형', '9.3천']
+      ['f3', '패션', '일상 후기형', '1.3만'], ['j2', '주얼리', '의견 묻기형', '1.3만'], ['f4', '패션', '브랜드 소개형', '9.3천'],
+      /* 최근 진행 (브랜올 · 2026.11~12) — 다섯 번째 값 true = 조회수 대신 '최근 진행' 표시 */
+      ['c14', '세타필', '사진 후기형', '', true], ['c6', '세타필', '인플 정보형', '', true],
+      ['s8', '슬룸', '공감 · 고민형', '', true], ['s7', '슬룸', '질문 · 고민형', '', true]
     ],
-    refsPC: ['b1', 'b2', 'b4', 'f1', 'b5', 'j1', 'j2', 'f4'],
+    refsPC: ['b1', 'c14', 'b2', 'c6', 'f1', 's8', 'j1', 's7'],
     faq: [
       ['10건이면 계정도 10개인가요?', '건수는 게시물 수 기준입니다. 계정 수와 계정별 게시 수는 캠페인에 맞춰 정하고 견적 때 알려드립니다.'],
       ['원고를 미리 볼 수 있나요?', '네. 게시 전에 원고를 보내드리고, 수정 요청을 반영해 확정된 내용만 올립니다.'],
@@ -201,6 +204,12 @@
   '.td-mock .row.me .lab{background:' + A + '}' +
   '.td-mock .row.ot .lab{background:#ff5aa8}' +
   '.td-mock .cap{margin-top:16px;font-size:15px;color:#999}' +
+  '.td-real{border:1px solid #e6e6e6;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.06)}' +
+  '.td-real .w{position:relative}' +
+  '.td-real img{display:block;width:100%}' +
+  '.td-real .lab{position:absolute;font-size:15px;font-weight:800;color:#fff;background:#111;border-radius:8px;padding:5px 10px}' +
+  '.td-real .lab.me{background:' + A + '} .td-real .lab.ot{background:#ff5aa8}' +
+  '.td-real figcaption{font-size:15px;color:#999;padding:12px 22px;border-top:1px solid #f0f0f0}' +
   '.td-des{display:grid;gap:16px}' +
   '.td-de{border:1px solid #eee;border-radius:20px;padding:22px 28px;display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start}' +
   '.td-de .no{width:54px;height:54px;border-radius:14px;background:#111;color:#fff;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center}' +
@@ -270,7 +279,8 @@
   '.td-ref .cp{padding:11px 16px;border-top:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:center;font-size:17px}' +
   '.td-ref .cp b{font-weight:800;color:#111}' +
   '.td-ref .cp span{color:#888}' +
-  '.td-ref .cp em{font-style:normal;font-weight:800;color:' + A + ';font-size:18px}' +
+  '.td-ref .cp em{font-style:normal;font-weight:800;color:' + A + ';font-size:18px;white-space:nowrap}' +
+  '.td-ref .cp em.nw{font-size:14px;color:#0a8f5a;background:#e6f6ee;border-radius:999px;padding:4px 10px}' +
   '.td-refnote{margin-top:18px;font-size:17px;color:#777}' +
   /* FAQ + CTA */
   '.td-end{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;height:100%}' +
@@ -382,10 +392,10 @@
   var sorted = T.caseJ.views.slice().sort(function (a, b) { return b - a; });
   var top3 = sorted[2];
   var kfmt = function (v) { return v >= 10000 ? (Math.round(v / 1000) / 10) + '만' : (v >= 1000 ? (Math.round(v / 100) / 10) + '천' : String(v)); };
-  var mockRows = [
-    ['', '본문', '겨울 되니까 얼굴 당김 미쳤다… 요즘 다들 보습 뭐 써?<br>나 요즘 바디크림을 얼굴에도 바르는데 생각보다 괜찮음 ㅋㅋ', '♡ 48 · 댓글 12 · 리포스트 3'],
-    ['me', '작성자 댓글', '참고로 내가 쓰는 건 ○○크림! 가격도 착한데 보습 비교에서 만족도 1위였대', '♡ 9'],
-    ['ot', '다른 계정 댓글', '헐 나도 그거 쓰는데 단지형이 진짜 편함. 발 뒤꿈치에도 바름 ㅋㅋ', '♡ 5']
+  var mockRows = [ /* 실제 진행 글 (세타필, 2026.11) */
+    ['', '본문 · 후기형', '친구집 가서 크림 빌려달라 했더니 세타필 주는 거임… 자기는 세타필 얼굴에 바르고 잔대. 하루 따라 바르고 잤는데 오.. 니가 이래서 애기피부구만…', ''],
+    ['ot', '다른 계정 댓글', '나도 얼굴에 발라ㅋㅋ 세타필이 수분 증발 감소 성능이 상대적으로 우수하대', ''],
+    ['me', '작성자 답글', '근데 진짜 순하더라? 나도 이제 바르고 자보려고 하나 샀닼ㅋㅋ', '']
   ];
 
   /* ---------- PC 페이지 ---------- */
@@ -436,8 +446,9 @@
     },
     /* 6 운영 방식 */
     function () {
-      var mock = '<div class="td-mock">' + mockRows.map(function (r) { return '<div class="row ' + r[0] + '"><div class="av"></div><div><div class="nm"><i></i>' + (r[0] === 'me' ? '<em>작성자</em>' : '') + '</div><div class="tx">' + r[2] + '</div><div class="ac">' + r[3] + '</div></div><span class="lab">' + r[1] + '</span></div>'; }).join('') +
-        '<div class="cap">원고 예시 화면 (설명용으로 만든 예시입니다)</div></div>';
+      var mock = '<figure class="td-real"><div class="w"><img src="' + img('ref-c1-full') + '" alt="">' +
+        [['1.6%', '36%', '본문 · 후기형', ''], ['42%', '36%', '다른 계정 댓글', 'ot'], ['64%', '36%', '다른 계정 댓글', 'ot'], ['83.6%', '57%', '작성자 답글', 'me']].map(function (l) { return '<span class="lab ' + l[3] + '" style="top:' + l[0] + ';left:' + l[1] + '">' + l[2] + '</span>'; }).join('') +
+        '</div><figcaption>실제 진행 화면 · 세타필 (2026년 11월) · 계정명과 프로필은 가렸습니다.</figcaption></figure>';
       var des = '<div class="td-des">' + T.design.map(function (x, i) { return '<div class="td-de"><div class="no">' + (i + 1) + '</div><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div></div>'; }).join('') + '</div>';
       var rep = '<div class="td-rep"><div class="lab">결과 리포트<small>시트 화면 예시</small></div><table><thead><tr><th>게시글</th><th>게시일</th><th>조회</th><th>댓글</th><th>공유</th><th>게시 URL</th></tr></thead><tbody>' +
         '<tr><td>소재 10 · 고민형</td><td>11/09</td><td>1.5만</td><td>22</td><td>3</td><td class="blur">threads.com/@xxxx/post/a1b2</td></tr>' +
@@ -464,8 +475,8 @@
     },
     /* 9 레퍼런스 */
     function () {
-      var g = '<div class="td-refs">' + T.refs.filter(function (r) { return T.refsPC.indexOf(r[0]) > -1; }).map(function (r) { return '<div class="td-ref"><div class="im"><img src="' + img('ref-' + r[0]) + '" alt=""></div><div class="cp"><span><b>' + r[2] + '</b> · ' + r[1] + '</span><em>' + r[3] + '</em></div></div>'; }).join('') + '</div>';
-      return page(9, 'REFERENCE', '유형별 레퍼런스', '업종 · 유형별 실제 스레드 게시물입니다. 오른쪽 숫자는 조회수, 계정명과 프로필은 가렸습니다.', g + '<div class="td-refnote">실제 게시 링크와 리포트는 상담 때 직접 보여드립니다.</div>', '', 300);
+      var g = '<div class="td-refs">' + T.refsPC.map(function (k) { return T.refs.filter(function (r) { return r[0] === k; })[0]; }).map(function (r) { return '<div class="td-ref"><div class="im"><img src="' + img('ref-' + r[0]) + '" alt=""></div><div class="cp"><span><b>' + r[2] + '</b> · ' + r[1] + '</span>' + (r[4] ? '<em class="nw">최근 진행</em>' : '<em>' + r[3] + '</em>') + '</div></div>'; }).join('') + '</div>';
+      return page(9, 'REFERENCE', '유형별 레퍼런스', '업종 · 유형별 실제 스레드 게시물입니다. 숫자는 조회수, <b style="color:#0a8f5a">최근 진행</b>은 브랜올이 11~12월 진행한 세타필 · 슬룸 게시물입니다. 계정명과 프로필은 가렸습니다.', g + '<div class="td-refnote">실제 게시 링크와 리포트는 상담 때 직접 보여드립니다.</div>', '', 300);
     },
     /* 10 FAQ + 상담 */
     function () {
@@ -522,7 +533,7 @@
         '<ul class="tm-li">' + c.why.map(function (x, i) { return '<li><span>' + (i + 1) + '. ' + x + '</span></li>'; }).join('') + '</ul><div class="tm-basis">' + c.basis + '</div>');
     },
     function () {
-      return mcard('REFERENCE', '유형별 레퍼런스', '실제 스레드 게시물 · 계정명과 프로필은 가렸습니다.', '<div class="tm-refs">' + T.refs.filter(function (r) { return T.refsPC.indexOf(r[0]) > -1; }).map(function (r) { return '<div><img src="' + img('ref-' + r[0]) + '" alt=""><span>' + r[2] + ' · <b>조회 ' + r[3] + '</b></span></div>'; }).join('') + '</div>');
+      return mcard('REFERENCE', '유형별 레퍼런스', '실제 스레드 게시물 · 계정명과 프로필은 가렸습니다.', '<div class="tm-refs">' + T.refs.filter(function (r) { return T.refsPC.indexOf(r[0]) > -1; }).map(function (r) { return '<div><img src="' + img('ref-' + r[0]) + '" alt=""><span>' + r[2] + ' · ' + (r[4] ? '<b style="color:#0a8f5a">' + r[1] + ' · 최근 진행</b>' : '<b>조회 ' + r[3] + '</b>') + '</span></div>'; }).join('') + '</div>');
     },
     function () {
       return mcard('FAQ', '자주 묻는 질문', '', '<ul class="tm-li">' + T.faq.map(function (x) { return '<li><b>Q. ' + x[0] + '</b><span>' + x[1] + '</span></li>'; }).join('') + '</ul>') +
