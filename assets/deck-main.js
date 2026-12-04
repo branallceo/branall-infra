@@ -6,7 +6,7 @@
  *  - doc: 상품소개서 버튼이 열 소개서 주소 (없으면 '별도문의' 표시)
  */
 (function () {
-  var SECTION = { viral: ['바이럴 마케팅', 3], influ: ['인플루언서 마케팅', 7], global: ['글로벌 마케팅', 12], contents: ['콘텐츠 제작', 15], mix: ['미디어 믹스', 19], guide: ['업무 가이드라인', 21] };
+  var SECTION = { viral: ['바이럴 마케팅', 3], influ: ['인플루언서 마케팅', 8], global: ['글로벌 마케팅', 13], contents: ['콘텐츠 제작', 16], mix: ['미디어 믹스', 20], guide: ['업무 가이드라인', 22] };
   var WORK4 = function (a, b, c, d) { return { group: '업무진행', rows: [{ sub: '리스트 전달', v: a }, { sub: '원고 & 이미지 컨펌', v: b }, { sub: '게시물 발행', v: c }, { sub: '모니터링 & 결과보고', v: d }] }; };
 
   var S = {
@@ -66,6 +66,16 @@
       rows: [{ k: '최소수량', v: '5건' }, { k: '비용(부가세 별도)', v: '50만원~' }, { sub: '추가 수량(1건)', v: '10만원' },
         { group: '업무진행', rows: [{ sub: '온라인 언론사 리스트업', v: 'V' }, { sub: '발행 가능 매체 체크', v: 'V' }, { sub: '보도자료 작성 & 컨펌', v: 'V' }, { sub: '모니터링 & 결과보고', v: 'V' }] }],
       notes: ['기사 송출 이후에는 수정 또는 삭제가 임의로 불가능합니다.', '언론 매체 등급에 따라 비용이 상이할 수 있습니다.']
+    },
+    threads: {
+      label: 'Viral Marketing', title: '스레드 바이럴', small: '(Threads)', doc: 'threads',
+      desc: ['광고처럼 보이지 않는 일상 이야기로 스레드 피드와 댓글에서 브랜드를 처음 만나게 합니다.', '원고 기획부터 게시, 작성자 댓글과 대화 댓글까지 한 세트로 설계해 자연스러운 대화와 추천을 만듭니다.'],
+      checks: [['게재 지면', '스레드(Threads) 피드 · 댓글'], ['게재 조건', '일반 · 인플루언서 계정으로 게시']],
+      cols: ['일반 배포', '인플 계정 배포', '대화 댓글'],
+      /* 2026-12-04 대표님 지시: 단가는 '개별 문의' (스레드 상품소개서와 같은 표기) */
+      rows: [{ k: '대상', v: ['활동 이력이 있는 일반 계정', '팔로워가 있는 인플루언서 계정', '이미 올라온 질문 · 추천 요청 글'] }, { k: '최소수량', v: ['10건', '1건', '30건'] }, { k: '비용(부가세 별도)', v: ['개별 문의', '개별 문의', '개별 문의'] }, { sub: '추가 수량(1건)', v: ['개별 문의', '개별 문의', '개별 문의'] },
+        { group: '업무진행', rows: [{ sub: '원고 기획 · 작성', v: ['V', 'V', 'V'] }, { sub: '원고 사전 컨펌', v: ['V', 'V', 'V'] }, { sub: '게시 + 작성자 댓글', v: ['V', 'V', '-'] }, { sub: '게시 URL · 결과보고', v: ['V', 'V', 'V'] }] }],
+      notes: ['조회수 · 댓글 수 · 매출은 보장하지 않습니다.', '게시 후 5일 안에 글이 삭제되면 1회 무료로 다시 올려 드립니다.', '스레드는 게시 15분 뒤부터 수정이 안 되어, 이후 수정은 삭제 후 다시 올립니다.']
     },
     naver: {
       label: 'Influencer Marketing', title: '네이버 시딩(일반)', doc: 'naver-seeding',
@@ -269,11 +279,11 @@
   }
   function services() {
     var cols = [
-      ['바이럴 마케팅', [['인스타그램(파워페이지)', 4], ['인스타그램(유머페이지)', 4], ['유튜브 쇼츠 채널', 5], ['X(트위터) 대형채널 RT', 5], ['카페 · 커뮤니티 바이럴', 6], ['언론보도 발행', 6]]],
-      ['인플루언서 마케팅', [['네이버 시딩(일반)', 8], ['네이버 시딩<small>(파블·뷰스타·인플루언서)</small>', 8], ['인스타그램(나노)', 9], ['인스타그램(마이크로·메가)', 9], ['X(트위터) 시딩', 10], ['유튜브 · 틱톡 시딩', 10], ['무가시딩 · 초청', 11]]],
-      ['글로벌 마케팅', [['샤오홍슈<small>(중국)</small>', 13], ['일본 인플루언서 시딩', 13], ['동남아 인플루언서 시딩', 14]]],
-      ['콘텐츠 제작', [['AI 비주얼 제작', 16], ['SNS 카드뉴스 제작', 16], ['바이럴 숏폼 제작', 17], ['브랜드 필름 제작', 17], ['촬영 · 편집(셀프형, 방문형)', 18]]],
-      ['미디어 믹스', [['전략 제안 및 컨설팅', 20], ['온 · 모바일 광고', 20]], ['업무 가이드라인', [['유의사항 · 부대비용', 22], ['취소 · 안내사항', 22]]]]
+      ['바이럴 마케팅', [['인스타그램(파워페이지)', 4], ['인스타그램(유머페이지)', 4], ['유튜브 쇼츠 채널', 5], ['X(트위터) 대형채널 RT', 5], ['카페 · 커뮤니티 바이럴', 6], ['언론보도 발행', 6], ['스레드(Threads) 바이럴', 7]]],
+      ['인플루언서 마케팅', [['네이버 시딩(일반)', 9], ['네이버 시딩<small>(파블·뷰스타·인플루언서)</small>', 9], ['인스타그램(나노)', 10], ['인스타그램(마이크로·메가)', 10], ['X(트위터) 시딩', 11], ['유튜브 · 틱톡 시딩', 11], ['무가시딩 · 초청', 12]]],
+      ['글로벌 마케팅', [['샤오홍슈<small>(중국)</small>', 14], ['일본 인플루언서 시딩', 14], ['동남아 인플루언서 시딩', 15]]],
+      ['콘텐츠 제작', [['AI 비주얼 제작', 17], ['SNS 카드뉴스 제작', 17], ['바이럴 숏폼 제작', 18], ['브랜드 필름 제작', 18], ['촬영 · 편집(셀프형, 방문형)', 19]]],
+      ['미디어 믹스', [['전략 제안 및 컨설팅', 21], ['온 · 모바일 광고', 21]], ['업무 가이드라인', [['유의사항 · 부대비용', 23], ['취소 · 안내사항', 23]]]]
     ];
     var ARROW = '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#111"/><path d="M13.5 10l6 6-6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     /* 한 칸에 묶음 2개까지 (c[2] = 아래에 붙는 두 번째 묶음: [제목, 항목들]) */
@@ -319,7 +329,7 @@
     var items = [['서비스 안내', '줌 미팅 또는 대면 미팅을 통해 브랜올의 서비스를 안내드립니다.'], ['담당자 배정', '캠페인 수량과 상황에 맞게 팀 단위 담당자가 배정됩니다.'], ['비용 결제', '신규 거래처는 첫 진행 캠페인에 한해 100% 선결제로 진행됩니다.<br>(업무 순서) 견적서 컨펌 → 계산서 발행 → 대금 결제 → 담당자 배정'], ['계약 조건과 방식', '광고주 니즈에 따라 개별 계약 또는 전체 캠페인에 대한 계약이 가능합니다.']];
     var R = '<section class="half">' + header({ noPill: true, label: 'Guideline', title: '취소 · 안내사항', desc: ['업무 개시 시점 및 광고주 사정에 따른 취소 수수료 규정과', '신규 거래처 계약·결제 프로세스에 대한 안내를 제공합니다.'], checks: [] }) +
       '<div class="gd-steps">' + items.map(function (it) { return '<div class="ck">' + CHECK_ICON + '<div><b>' + it[0] + '</b><span>' + it[1] + '</span></div></div>'; }).join('') + '</div></section>';
-    return chrome(22, 'guide') + '<div class="halves">' + L + R + '</div>';
+    return chrome(23, 'guide') + '<div class="halves">' + L + R + '</div>';
   }
 
   var PAGES = [
@@ -330,21 +340,22 @@
     function () { return two(4, 'viral', 'powerpage', 'humor'); },
     function () { return two(5, 'viral', 'shorts', 'xrt'); },
     function () { return two(6, 'viral', 'cafe', 'press'); },
-    function () { return divider(7, '인플루언서 마케팅', '파급력 있는 크리에이터 중심의 타깃 임팩트'); },
-    function () { return two(8, 'influ', 'naver', 'naverPower'); },
-    function () { return two(9, 'influ', 'nano', 'micro'); },
-    function () { return two(10, 'influ', 'xseed', 'yttk'); },
-    function () { return chrome(11, 'influ') + '<div class="halves">' + wide(S.free) + '</div>'; },
-    function () { return divider(12, '글로벌 마케팅', '국경을 넘어 현지 유저에게 닿는 크로스보더 시딩'); },
-    function () { return two(13, 'global', 'xhs', 'jp'); },
-    function () { return chrome(14, 'global') + '<div class="halves">' + wide(S.sea) + '</div>'; },
-    function () { return divider(15, '콘텐츠 제작', '트렌디한 비주얼로 완성하는 브랜드 스토리텔링'); },
-    function () { return chrome(16, 'contents') + '<div class="halves">' + aiVisual() + half(S.card) + '</div>'; },
-    function () { return two(17, 'contents', 'shortform', 'film'); },
-    function () { return chrome(18, 'contents') + '<div class="halves">' + shoot() + '</div>'; },
-    function () { return divider(19, '미디어 믹스', '마케팅 시너지를 극대화하는 멀티 채널 포트폴리오'); },
-    function () { return two(20, 'mix', 'strategy', 'perf'); },
-    function () { return divider(21, '업무 가이드라인', '성공적인 협업을 위한 가이드 및 운영 기준'); },
+    function () { return chrome(7, 'viral') + '<div class="halves">' + wide(S.threads) + '</div>'; },
+    function () { return divider(8, '인플루언서 마케팅', '파급력 있는 크리에이터 중심의 타깃 임팩트'); },
+    function () { return two(9, 'influ', 'naver', 'naverPower'); },
+    function () { return two(10, 'influ', 'nano', 'micro'); },
+    function () { return two(11, 'influ', 'xseed', 'yttk'); },
+    function () { return chrome(12, 'influ') + '<div class="halves">' + wide(S.free) + '</div>'; },
+    function () { return divider(13, '글로벌 마케팅', '국경을 넘어 현지 유저에게 닿는 크로스보더 시딩'); },
+    function () { return two(14, 'global', 'xhs', 'jp'); },
+    function () { return chrome(15, 'global') + '<div class="halves">' + wide(S.sea) + '</div>'; },
+    function () { return divider(16, '콘텐츠 제작', '트렌디한 비주얼로 완성하는 브랜드 스토리텔링'); },
+    function () { return chrome(17, 'contents') + '<div class="halves">' + aiVisual() + half(S.card) + '</div>'; },
+    function () { return two(18, 'contents', 'shortform', 'film'); },
+    function () { return chrome(19, 'contents') + '<div class="halves">' + shoot() + '</div>'; },
+    function () { return divider(20, '미디어 믹스', '마케팅 시너지를 극대화하는 멀티 채널 포트폴리오'); },
+    function () { return two(21, 'mix', 'strategy', 'perf'); },
+    function () { return divider(22, '업무 가이드라인', '성공적인 협업을 위한 가이드 및 운영 기준'); },
     guide
   ];
 
@@ -394,12 +405,12 @@
   }
   function mServices() {
     var cols = [
-      ['바이럴 마케팅', [['인스타그램(파워페이지)', 4], ['인스타그램(유머페이지)', 4], ['유튜브 쇼츠 채널', 5], ['X(트위터) 대형채널 RT', 5], ['카페 · 커뮤니티 바이럴', 6], ['언론보도 발행', 6]]],
-      ['인플루언서 마케팅', [['네이버 시딩(일반)', 8], ['네이버 시딩(파블·뷰스타·인플루언서)', 8], ['인스타그램(나노)', 9], ['인스타그램(마이크로·메가)', 9], ['X(트위터) 시딩', 10], ['유튜브 · 틱톡 시딩', 10], ['무가시딩 · 초청', 11]]],
-      ['글로벌 마케팅', [['샤오홍슈(중국)', 13], ['일본 인플루언서 시딩', 13], ['동남아 인플루언서 시딩', 14]]],
-      ['콘텐츠 제작', [['AI 비주얼 제작', 16], ['SNS 카드뉴스 제작', 16], ['바이럴 숏폼 제작', 17], ['브랜드 필름 제작', 17], ['촬영 · 편집(셀프형, 방문형)', 18]]],
-      ['미디어 믹스', [['전략 제안 및 컨설팅', 20], ['온 · 모바일 광고', 20]]],
-      ['업무 가이드라인', [['유의사항 · 부대비용', 22], ['취소 · 안내사항', 22]]]
+      ['바이럴 마케팅', [['인스타그램(파워페이지)', 4], ['인스타그램(유머페이지)', 4], ['유튜브 쇼츠 채널', 5], ['X(트위터) 대형채널 RT', 5], ['카페 · 커뮤니티 바이럴', 6], ['언론보도 발행', 6], ['스레드(Threads) 바이럴', 7]]],
+      ['인플루언서 마케팅', [['네이버 시딩(일반)', 9], ['네이버 시딩(파블·뷰스타·인플루언서)', 9], ['인스타그램(나노)', 10], ['인스타그램(마이크로·메가)', 10], ['X(트위터) 시딩', 11], ['유튜브 · 틱톡 시딩', 11], ['무가시딩 · 초청', 12]]],
+      ['글로벌 마케팅', [['샤오홍슈(중국)', 14], ['일본 인플루언서 시딩', 14], ['동남아 인플루언서 시딩', 15]]],
+      ['콘텐츠 제작', [['AI 비주얼 제작', 17], ['SNS 카드뉴스 제작', 17], ['바이럴 숏폼 제작', 18], ['브랜드 필름 제작', 18], ['촬영 · 편집(셀프형, 방문형)', 19]]],
+      ['미디어 믹스', [['전략 제안 및 컨설팅', 21], ['온 · 모바일 광고', 21]]],
+      ['업무 가이드라인', [['유의사항 · 부대비용', 23], ['취소 · 안내사항', 23]]]
     ];
     return '<div class="mcard"><div class="mlb">INDEX</div><h3>전체 서비스</h3><p class="mds">보고 싶은 서비스를 누르면 해당 페이지로 이동합니다.</p>' + cols.map(function (c) {
       return '<div class="msvc"><h4>' + c[0] + '</h4>' + c[1].map(function (it) { return '<a class="go msvc-it" data-go="' + it[1] + '" href="#' + it[1] + '">' + it[0] + '<span>›</span></a>'; }).join('') + '</div>';
@@ -441,6 +452,7 @@
     function () { return mTwo('viral', 'powerpage', 'humor'); },
     function () { return mTwo('viral', 'shorts', 'xrt'); },
     function () { return mTwo('viral', 'cafe', 'press'); },
+    function () { return mSection('viral') + mProduct(S.threads); },
     function () { return mDivider('인플루언서 마케팅', '파급력 있는 크리에이터 중심의 타깃 임팩트'); },
     function () { return mTwo('influ', 'naver', 'naverPower'); },
     function () { return mTwo('influ', 'nano', 'micro'); },

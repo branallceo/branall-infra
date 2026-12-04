@@ -3,7 +3,7 @@ window.DOCS_VERSION = '20261201a'; /* 이미지 교체 시 이 값을 바꾸면 
 window.DOCS = {
  "main": {
   "title": "브랜올 매체 인프라",
-  "n": 22,
+  "n": 23,
   "w": 3492,
   "h": 1966,
   "links": {
