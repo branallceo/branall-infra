@@ -7,7 +7,8 @@
 (function () {
   var P = window.PRICES.threads;
   var VER = window.DOCS_VERSION ? '?v=' + window.DOCS_VERSION : '';
-  var img = function (k) { return 'img/th-' + k + '.webp' + VER; };
+  var IMGV = '?v=20261204a'; /* 스레드 이미지 교체 시 이 값만 바꾸면 됨 */
+  var img = function (k) { return 'img/th-' + k + '.webp' + IMGV; };
   var N = 10;
 
   var T = {
