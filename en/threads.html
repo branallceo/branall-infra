@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Threads Viral Posts in Korea | BRANALL</title>
+<meta name="description" content="Everyday-style posts and comment conversations that bring your brand into Korean Threads feeds. Scripts approved before posting, with post URLs and a results report.">
+<link rel="canonical" href="https://infra.branall.co.kr/en/threads">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BRANALL">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Threads Viral Posts in Korea | BRANALL">
+<meta property="og:description" content="Everyday-style posts and comment conversations that bring your brand into Korean Threads feeds. Scripts approved before posting, with post URLs and a results report.">
+<meta property="og:url" content="https://infra.branall.co.kr/en/threads">
+<meta name="theme-color" content="#2b3570">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<!-- English pages for global game & app companies (2026-12-10). No prices: "Quote on request" only. Numbers and cases come only from the Korean brochures and www.branall.co.kr. -->
+<style>
+:root{--navy:#2b3570;--navy-2:#3f4c8f;--navy-d:#1f2551;--ink:#161a2e;--muted:#7a8099;--bg:#eef0f5;--panel:#fff;--line:#e3e6ee;--accent:#ff6a3d;--soft:#f2f4fa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Pretendard,"Pretendard Variable",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:800;font-size:13px;letter-spacing:.06em;border:1.5px solid var(--ink);padding:2px 7px 1px;border-radius:2px;line-height:1.3;white-space:nowrap}
+.top nav{display:flex;gap:18px;font-size:14px;color:#3b4160;white-space:nowrap}
+.top nav a:hover{color:var(--navy)}
+.hero{background:linear-gradient(135deg,var(--navy-d),var(--navy) 55%,var(--navy-2));color:#fff;padding:76px 0 84px}
+.crumb{font-size:14px;color:#c9cee0;margin-bottom:18px;display:inline-block}
+.crumb:hover{color:#fff}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#c9cee0}
+.hero h1{font-size:46px;line-height:1.18;font-weight:800;letter-spacing:-.01em;margin:14px 0 20px;max-width:860px}
+.hero p.lead{font-size:19px;color:#e3e6f3;max-width:740px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:700;font-size:16px;padding:14px 24px;border-radius:12px}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.55)}
+.btn.line{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chips span{font-size:13px;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;color:#e3e6f3}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px;max-width:900px}
+.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font-size:28px;font-weight:800;line-height:1.15}
+.kpi span{font-size:13px;color:#c9cee0}
+section{padding:68px 0}
+section.alt{background:#fff}
+.sec-label{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy-2)}
+h2{font-size:32px;font-weight:800;line-height:1.25;margin:8px 0 12px;color:var(--ink)}
+.sub{font-size:16.5px;color:#4a5068;max-width:760px;margin-bottom:30px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;display:flex;flex-direction:column}
+section.alt .card{background:#fafbfd}
+.card .no{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.08em}
+.card h3{font-size:20px;font-weight:700;margin:6px 0 10px;color:var(--navy)}
+.card p{font-size:15.5px;color:#3b4160}
+.card ul{margin:10px 0 0 18px;font-size:15px;color:#3b4160}
+.card ul li{margin:3px 0}
+.card .grow{flex:1}
+.card .meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12.5px;background:var(--soft);color:#3b4160;border-radius:999px;padding:3px 10px}
+.quote{font-size:13px;font-weight:700;color:var(--navy)}
+.more{font-size:14.5px;font-weight:700;color:var(--accent)}
+.more:hover{text-decoration:underline}
+.card.wide{grid-column:1/-1}
+.card.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.card.dark h3{color:#fff}.card.dark p,.card.dark ul{color:#dfe3f3}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.steps.s4{grid-template-columns:repeat(4,1fr)}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+section.alt .step{background:#fafbfd}
+.step b{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;margin-bottom:12px}
+.step h3{font-size:16.5px;font-weight:700;margin-bottom:6px;line-height:1.35}
+.step p{font-size:14px;color:#4a5068}
+.step .out{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--navy-2)}
+.note{margin-top:18px;font-size:14.5px;color:#4a5068}
+.small{font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+section.alt .stat{background:#fafbfd}
+.stat b{display:block;font-size:34px;font-weight:800;color:var(--navy);line-height:1.1}
+.stat span{display:block;margin-top:6px;font-size:14.5px;color:#3b4160}
+.stat small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.gallery.g6{grid-template-columns:repeat(6,1fr)}
+.gallery.g4{grid-template-columns:repeat(4,1fr)}
+.gallery figure{background:#000;border-radius:12px;overflow:hidden;position:relative}
+.gallery figure img{width:100%;aspect-ratio:9/16;object-fit:cover}
+.gallery.sq figure img{aspect-ratio:4/5}
+.gallery.free figure{background:#fff;border:1px solid var(--line)}
+.gallery.free figure img{aspect-ratio:auto;object-fit:contain}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:12.5px;line-height:1.35}
+.gallery figcaption b{display:block;font-size:15px}
+.gallery a.play::after{content:"▶";position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+.shot{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.shot .crop{width:100%;background-repeat:no-repeat;background-color:#fff}
+.shot .cap{padding:14px 16px 16px;font-size:14.5px;color:#3b4160}
+.shot .cap b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.shot .cap .num{color:var(--navy);font-weight:800}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:var(--navy-2);background:var(--soft);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ref{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ref .ph{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.ref .av{width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--soft);flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy)}
+.ref .av img{width:100%;height:100%;object-fit:cover}
+.ref .ph b{font-size:14.5px;display:block;line-height:1.2}
+.ref .ph span{font-size:12px;color:var(--muted)}
+.ref .ph .tag{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--navy-2);background:var(--soft);padding:2px 9px;border-radius:999px}
+.ref .im img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.ref .bd{padding:14px 16px 18px}
+.ref .m{font-size:26px;font-weight:800;color:var(--navy);line-height:1.15}
+.ref .ms{font-size:13.5px;color:#4a5068;margin-top:2px}
+.ref .cp{font-size:14.5px;margin-top:8px;color:var(--ink)}
+.ref .ch{font-size:12.5px;color:var(--muted);margin-top:6px}
+table.kv{width:100%;border-collapse:collapse;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.kv th,table.kv td{text-align:left;padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+table.kv tr:first-child th,table.kv tr:first-child td{border-top:0}
+table.kv th{width:30%;color:var(--navy);font-weight:700;background:#fafbfd}
+.faq{display:grid;gap:12px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+section.alt .faq details{background:#fafbfd}
+.faq summary{font-weight:700;cursor:pointer;font-size:16px}
+.faq details p{margin-top:8px;color:#3b4160;font-size:15px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px}
+.flow span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14.5px;color:var(--navy)}
+.flow i{font-style:normal;color:var(--muted)}
+.dl{display:flex;flex-wrap:wrap;gap:10px}
+.dl a{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 16px;font-size:14.5px;font-weight:600;color:var(--navy)}
+.dl a:hover{border-color:var(--navy-2)}
+.contact{background:var(--navy-d);color:#fff;text-align:center;padding:72px 0}
+.contact h2{color:#fff;margin-bottom:12px}
+.contact p{color:#c9cee0;font-size:17px}
+.contact .btns{justify-content:center}
+.contact .links{margin-top:16px;font-size:16px;color:#e3e6f3}
+.contact .links a{text-decoration:underline;text-underline-offset:3px}
+footer{background:var(--navy-d);color:#a4a9bd;font-size:13px;text-align:center;padding:0 16px 30px;line-height:1.7}
+@media (max-width:900px){
+  .steps,.steps.s4{grid-template-columns:repeat(2,1fr)}
+  .gallery,.gallery.g6{grid-template-columns:repeat(3,1fr)}
+  .refs,.grid3{grid-template-columns:repeat(2,1fr)}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .top nav{gap:12px;font-size:13px}
+  .top nav .hide-m{display:none}
+  .hero{padding:48px 0 56px}
+  .hero h1{font-size:30px}
+  .hero p.lead{font-size:16.5px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi b{font-size:23px}
+  section{padding:50px 0}
+  h2{font-size:25px}
+  .grid2,.grid3,.refs,.stats,.steps,.steps.s4{grid-template-columns:1fr}
+  .gallery,.gallery.g6,.gallery.g4{grid-template-columns:repeat(2,1fr)}
+  .card{padding:22px 20px 18px}
+  .stat b{font-size:28px}
+  table.kv th{width:38%}
+  table.kv th,table.kv td{padding:10px 12px;font-size:14px}
+}
+@media print{
+  header.top{position:static}
+  .top nav,.btns,.dl,.no-print{display:none!important}
+  .hero{padding:40px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .contact,footer,.card.dark,.step b,.kpi{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section{padding:34px 0;break-inside:auto}
+  .card,.step,.stat,.ref,.shot,figure,details,table.kv{break-inside:avoid}
+  .faq details{display:block}
+  h2{break-after:avoid}
+}</style>
+</head>
+<body><header class="top"><div class="wrap">
+  <a class="logo" href="/en">BRANALL</a>
+  <nav><a href="/en#services">All services</a><a href="/en#references" class="hide-m">References</a><a href="#contact">Contact</a><a href="/" lang="ko">한국어</a></nav>
+</div></header><main><div class="hero"><div class="wrap">
+  <a class="crumb" href="/en#services">← BRANALL · All services</a>
+  <div class="eyebrow">Threads Viral Posts</div>
+  <h1>Put your brand first in people’s conversations on Threads</h1>
+  <p class="lead">Everyday stories that do not look like ads, so Korean users meet your brand in Threads feeds and comments. We plan, write and post the copy, then add author replies and conversation comments as one set.</p>
+  <div class="btns"><a class="btn" href="mailto:contact@branall.co.kr?subject=Korea%20marketing%20inquiry">Contact us →</a><a class="btn ghost" href="/pdf/en-threads.pdf?v=20261210" download>Download PDF</a></div>
+  
+  <div class="chips"><span>From copy planning to posting</span><span>Scripts approved before posting</span><span>Regular and influencer accounts</span><span>Post URLs and results report</span></div>
+</div></div><section><div class="wrap">
+  <div class="sec-label">Why Threads</div>
+  <h2>The fastest-growing social app in Korea</h2>
+  <p class="sub">Short posts and comments make “stories from people who tried it” spread fast.</p>
+  <div class="stats">
+    <div class="stat"><b>7.98M</b><span>Monthly Threads users in Korea (July 2026)</span><small>Source: WiseApp·Retail, published 2026-09-10</small></div>
+    <div class="stat"><b>29.6%</b><span>User growth in one year, #1 among social apps with 1M+ users</span><small>Source: WiseApp·Retail, July 2026 vs a year earlier</small></div>
+    <div class="stat"><b>61.7%</b><span>Users in their 20s and 30s (20s 37.2% + 30s 24.5%)</span><small>Source: WiseApp·Retail, April 2025 (Kyunghyang Shinmun, 2025-06-03)</small></div>
+  </div><div class="flow" style="margin-top:24px"><span>Found in the feed</span><i>→</i><span>“That’s me” – they stop</span><i>→</i><span>Ask and recommend in comments</span><i>→</i><span>Search and buy</span></div>
+</div></section><section class="alt"><div class="wrap">
+  <div class="sec-label">When to start</div>
+  <h2>Good moments to start on Threads</h2>
+  <p class="sub">On Threads, stories work better than ads. If your product has a moment when people need it, you can start.</p>
+  <div class="grid3">
+    <div class="card"><h3>Launching something new</h3><p class="grow">Released, but few people know it yet? People first see the name inside everyday stories.</p><div class="meta"><span class="quote">Seeding posts · Influencer posts</span></div></div>
+    <div class="card"><h3>Strengths are not getting across</h3><p class="grow">Instead of listing features, we show when it is needed through real situations.</p><div class="meta"><span class="quote">Seeding posts · Conversation comments</span></div></div>
+    <div class="card"><h3>Testing small first</h3><p class="grow">Before a big budget, post 10 pieces across different types and find the creative that works.</p><div class="meta"><span class="quote">From 10 seeding posts</span></div></div>
+  </div>
+  <div class="grid3" style="margin-top:18px">
+    <div class="card"><h3>A first impression before search</h3><p>Your brand name is remembered as a user story, not an ad.</p></div>
+    <div class="card"><h3>Real reactions in comments</h3><p>Product talk continues as people ask and answer in the comments.</p></div>
+    <div class="card"><h3>Hints for your next creative</h3><p>Post types and lines that perform well become material for ads and product pages.</p></div>
+  </div><p class="note">Categories we have run: beauty, fashion & jewelry, parenting & health, food, restaurants & franchises, living & electronics, education.</p>
+</div></section><section><div class="wrap">
+  <div class="sec-label">Reference</div>
+  <h2>Real Threads posts by type</h2>
+  <p class="sub">Numbers are views. “Recent campaign” marks posts we ran in Nov–Dec 2026. Brand names (Company A, B), account names and profiles are hidden; posts are in Korean.</p>
+  <div class="gallery g4 free"><figure><img loading="lazy" src="/img/th-ref-b1.webp?v=20261204a" alt="Review + where to buy Threads post"><figcaption><b>270K views</b>Beauty · Review + where to buy</figcaption></figure><figure><img loading="lazy" src="/img/th-ref-c14.webp?v=20261204a" alt="Photo review Threads post"><figcaption><b>Recent campaign</b>Company A · Beauty · Photo review</figcaption></figure><figure><img loading="lazy" src="/img/th-ref-b2.webp?v=20261204a" alt="User review Threads post"><figcaption><b>130K views</b>Beauty · User review</figcaption></figure><figure><img loading="lazy" src="/img/th-ref-c6.webp?v=20261204a" alt="Influencer tip post Threads post"><figcaption><b>Recent campaign</b>Company A · Beauty · Influencer tip post</figcaption></figure><figure><img loading="lazy" src="/img/th-ref-f1.webp?v=20261204a" alt="Question post Threads post"><figcaption><b>42K views</b>Fashion · Question post</figcaption></figure><figure><img loading="lazy" src="/img/th-ref-s8.webp?v=20261204a" alt="Relatable worry Threads post"><figcaption><b>Recent campaign</b>Company B · Healthcare · Relatable worry</figcaption></figure><figure><img loading="lazy" src="/img/th-ref-j1.webp?v=20261204a" alt="Relatable worry Threads post"><figcaption><b>15K views</b>Jewelry · Relatable worry</figcaption></figure><figure><img loading="lazy" src="/img/th-ref-s7.webp?v=20261204a" alt="Question + worry Threads post"><figcaption><b>Recent campaign</b>Company B · Healthcare · Question + worry</figcaption></figure></div>
+  <p class="note">Same product, different starting points: the first line starts from the reader’s situation, not the product. We mix post types in one campaign (review, review + where to buy, recommendation request, tips, question, relatable worry) and put more weight on the types that perform.</p>
+</div></section><section class="alt"><div class="wrap">
+  <div class="sec-label">Products</div>
+  <h2>Three ways to run Threads</h2>
+  <p class="sub">Start new conversations, join existing ones, or mix both.</p>
+  <div class="grid3">
+    <div class="card"><div class="no">SEEDING POST · MOST POPULAR</div><h3>Posts from regular accounts</h3><p class="grow">Regular accounts with real activity history. Copy planned and written → approved → posted with 1 author comment.</p><ul><li>Minimum 10 posts</li></ul><div class="meta"><span class="quote">Quote on request</span></div></div>
+    <div class="card"><div class="no">INFLUENCER POST</div><h3>Posts from influencer accounts</h3><p class="grow">Influencer accounts with followers. Copy planned and written → approved → posted on the influencer account with 1 comment.</p><ul><li>From 1 post, quoted per account</li></ul><div class="meta"><span class="quote">Quote on request</span></div></div>
+    <div class="card"><div class="no">CONTEXTUAL COMMENT</div><h3>Comments in existing conversations</h3><p class="grow">On questions and recommendation requests already posted: find relevant posts → check the context → leave a natural recommendation.</p><ul><li>Minimum 30 comments</li></ul><div class="meta"><span class="quote">Quote on request</span></div></div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card"><h3>Included in posting products</h3><ul><li>Copy planning and writing (in-house)</li><li>Copy approval before posting</li><li>Post + 1 author comment</li><li>Posting spread over the schedule</li><li>Post URLs</li><li>Results report (views, comments, shares)</li></ul></div>
+    <div class="card"><h3>Notes</h3><ul><li>Views, comments and sales are not guaranteed</li><li>Images are provided by the brand; shooting or product trials are arranged separately</li><li>Threads posts cannot be edited 15 minutes after posting; later edits mean delete and repost</li><li>If a post is removed within 5 days, we repost it once for free</li></ul></div>
+  </div>
+</div></section><section><div class="wrap">
+  <div class="sec-label">How we run it</div>
+  <h2>Every post is designed to get a conversation going</h2>
+  <p class="sub">Body + author reply + comments from other accounts work as one set, so readers join the conversation naturally.</p>
+  <div class="grid3">
+    <div class="card"><h3>Split creatives</h3><p>One product, written as review, tip, question and worry. We do not repeat the same message.</p></div>
+    <div class="card"><h3>2–3 posts a day</h3><p>Posts are spread over several days instead of all at once, so the brand keeps showing up naturally.</p></div>
+    <div class="card"><h3>Mix regular and influencer accounts</h3><p>Regular accounts widen the conversation; influencer accounts add trust.</p></div>
+  </div>
+</div></section><section class="alt"><div class="wrap">
+  <div class="sec-label">Case</div>
+  <h2>Company C (jewelry): results of 21 posts</h2>
+  <p class="sub">Posted Nov 5–12, 2026, based on the results report of Nov 18, 2026. Brand and accounts hidden. One case; results differ by campaign.</p>
+  <div class="grid4">
+    <div class="stat"><b>21</b><span>Posts</span></div><div class="stat"><b>49K</b><span>Total views</span></div><div class="stat"><b>129</b><span>Comments</span></div><div class="stat"><b>22</b><span>Shares</span></div>
+  </div><div class="card" style="margin-top:18px"><h3>What we learned</h3><ul><li>The top 3 of the 21 posts made 73% of all views.</li><li>The two most-viewed posts were a couple-ring taste dilemma and a post asking for design opinions.</li><li>So instead of 1–2 posts at once, we recommend several posts with different creatives.</li></ul></div>
+</div></section><section><div class="wrap">
+  <div class="sec-label">Process</div>
+  <h2>Steps and schedule</h2>
+  <p class="sub">Start with one product link. You check the copy before anything is posted. The first post usually goes up within about ten days.</p>
+  <div class="steps "><div class="step"><b>1</b><h3>Consultation & quote</h3><p>Product, goal and schedule → volume and mix proposed</p></div><div class="step"><b>2</b><h3>Guide sheet</h3><p>You fill in the guide sheet; key points organised</p></div><div class="step"><b>3</b><h3>Copy approval</h3><p>Copy written by type → edits applied and confirmed</p></div><div class="step"><b>4</b><h3>Posting & updates</h3><p>Posted on schedule; progress shared</p></div><div class="step"><b>5</b><h3>Results report</h3><p>Post URLs, views and comments, and next-creative ideas</p></div></div><div class="grid2" style="margin-top:18px">
+    <div class="card"><h3>Typical timeline</h3><ul><li><b>D-10</b> guide sheet received</li><li><b>D-7</b> copy approved</li><li><b>D-day</b> first post</li><li><b>D+7–14</b> posting complete, report sent</li></ul></div>
+    <div class="card"><h3>What to put in the guide sheet</h3><ul><li>Brand and product name, reference URLs</li><li>Number of posts by type (e.g. 5 questions · 5 reviews)</li><li>Keywords and selling points to stress</li><li>Differences, events and discounts</li></ul></div>
+  </div>
+</div></section><section class="alt"><div class="wrap">
+  <div class="sec-label">FAQ</div>
+  <h2>Frequently asked questions</h2>
+  
+  <div class="faq"><details open><summary>Does 10 posts mean 10 accounts?</summary><p>Counts are by number of posts. The number of accounts and posts per account are set per campaign and shown in the quote.</p></details><details open><summary>Can we see the copy in advance?</summary><p>Yes. We send the copy before posting, apply your edits and only post the confirmed version.</p></details><details open><summary>Are views guaranteed?</summary><p>No. Instead we split creatives into several types, find what performs and use it in the next round.</p></details><details open><summary>What if a post gets removed?</summary><p>If it is removed within 5 days of posting, we repost it once for free. Posts removed after 5 days are not reposted.</p></details></div>
+</div></section></main><div class="contact" id="contact"><div class="wrap">
+  <h2>One product link is enough to start.</h2>
+  <p>Tell us your product and schedule. We reply with the right post types, volume and a quote.</p>
+  <div class="btns"><a class="btn" href="mailto:contact@branall.co.kr?subject=Korea%20marketing%20inquiry">Contact us →</a><a class="btn ghost" href="/pdf/en-threads.pdf?v=20261210" download>Download PDF</a></div>
+  <div class="links"><a href="mailto:contact@branall.co.kr">contact@branall.co.kr</a> &nbsp;|&nbsp; <a href="https://www.branall.co.kr/en.html" target="_blank" rel="noopener">www.branall.co.kr</a></div>
+</div></div>
+<footer>BRANALL · Business reg. no. 115-65-00596 · B-3406, Songdo Centroad, Incheon Tower-daero, Yeonsu-gu, Incheon, Republic of Korea<br>Figures come from campaign reports based on platform insights at the time of each campaign. Results differ by campaign. Prices are quoted on request.<br>© BRANALL</footer>
+</body>
+</html>
