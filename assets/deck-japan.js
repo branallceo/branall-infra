@@ -8,7 +8,7 @@
   var P = window.PRICES.jp;
   var N = 10;
   var A = '#d9452b';
-  var IMG = function (k) { return (window.JP_IMG_BASE || 'img/') + k; };
+  var IMG = function (k) { return (window.JP_IMG_BASE || 'img/') + k + (window.DOCS_VERSION ? '?v=' + window.DOCS_VERSION : ''); };
 
   var T = {
     title: '일본 인플루언서 시딩 상품소개서',
@@ -63,14 +63,16 @@
     ],
     kpis: [['참여자', '10명'], ['게시물', '10건'], ['도달', '—'], ['조회', '—'], ['반응', '—'], ['CPM · CPV · CPE', '—']],
     reportItems: ['캠페인 요약: 참여자 · 게시물 수', '도달 · 조회 · 좋아요 · 저장 · 댓글', '비용 효율: CPM · CPV · CPE', '반응 좋은 게시물 TOP', '인플루언서별 실적과 게시 링크'],
-    /* 사례: 지금은 직원 설명용으로 일본 인플루언서 플랫폼(인플러즈) 사례를 빌려 씀. 외부용으로 바꿀 때는
-     * casesInternal 을 false 로 바꾸고 cases 를 브랜올 자체 사례(스튜디오17 등)와 img 파일로 교체한다. */
-    casesInternal: true,
+    /* 사례: 일본 인플루언서 파트너사 집행 사례. 2026-12-18 대표님 결정: 브랜드명만 가리고 외부에 써도 됨.
+     * 사진(img/jp-ref-*.jpg)은 브랜드명·로고·패키지 글자를 블러로 가린 파일, 제목은 A사/B사 식으로 가림.
+     * casesInternal 을 true 로 바꾸면 직원 설명용 문구(외부 공유 금지)가 다시 나온다. coverReal 은 표지에 실제 사진 3장을 쓸지 여부. */
+    casesInternal: false,
+    coverReal: true,
     cases: [
-      { tag: '자유모집 · 무상 배송형', title: 'bussi (K-코스메)', desc: '팔로워 1만 이하, 브랜드 감성에 맞는 크리에이터만 골라 무상 PR', result: '무상 PR 11명', img: 'bussi' },
-      { tag: '지정모집 · 유상 배송 + 방문', title: 'SELENT ÉTHER (핸드백)', desc: '팔로워 10만 안팎 미들급과 보수를 주고 반복 협업, 장기 관계로', result: '건당 보수 10만엔 · 반복 협업', img: 'selent' },
-      { tag: '방문형 · 팝업', title: '이삭토스트 (F&B 팝업)', desc: '팝업 오픈 이틀 전 문의 → 캠페인 개설 → 오픈 당일 현장 PR', result: '문의부터 현장 PR까지 2일', img: 'isaac' },
-      { tag: '배송 + 방문 혼합 · 팝업', title: '부산 산책 POP UP', desc: '개최 전 사전 배송 PR 20명 + 개최 후 현장 방문 PR 20명', result: '10개 브랜드 · 평일 4일 · 방문객 약 600명', img: 'busan' }
+      { tag: '자유모집 · 무상 배송형', title: 'A사 (K-코스메)', desc: '팔로워 1만 이하, 브랜드 감성에 맞는 크리에이터만 골라 무상 PR', result: '무상 PR 11명', img: 'bussi' },
+      { tag: '지정모집 · 유상 배송 + 방문', title: 'B사 (핸드백)', desc: '팔로워 10만 안팎 미들급과 보수를 주고 반복 협업, 장기 관계로', result: '유상 협업 · 반복 진행', img: 'selent' },
+      { tag: '방문형 · 팝업', title: 'C사 (F&B 팝업)', desc: '팝업 오픈 이틀 전 문의 → 캠페인 개설 → 오픈 당일 현장 PR', result: '문의부터 현장 PR까지 2일', img: 'isaac' },
+      { tag: '배송 + 방문 혼합 · 팝업', title: 'D 팝업 (10개 브랜드 합동)', desc: '개최 전 사전 배송 PR 20명 + 개최 후 현장 방문 PR 20명', result: '10개 브랜드 · 평일 4일 · 방문객 약 600명', img: 'busan' }
     ],
     faq: [
       ['인플루언서를 직접 고를 수 있나요?', '네. 응모한 인플루언서의 프로필과 계정 지표를 먼저 보여드리고, 브랜드가 최종 선택합니다.'],
@@ -354,7 +356,7 @@
         '<p class="sub">일본 현지 인플루언서가 직접 써보고 찍은 인스타그램 후기로<br>일본 진출 초기 브랜드의 첫 신뢰를 쌓아 드립니다.</p>' +
         '<div class="chips"><span>일본 현지 인플루언서</span><span>한국어로 요청 · 일본어로 진행</span><span>【PR】 규정 검수</span><span>결과 리포트</span></div></div>' +
         '<div style="position:absolute;right:110px;top:150px;width:720px;height:820px">' +
-          (T.casesInternal
+          (T.coverReal
             ? phone(0, 140, 1, 300, 'linear-gradient(transparent 62%,rgba(0,0,0,.5)),url(' + IMG('jp-ref-bussi-4.jpg') + ') center/cover', 'K-코스메 · 배송형', 'creator_sample_A', '<b>【PR】</b> 韓国コスメの新作を使ってみました。朝のスキンケアに…<br><em>#韓国コスメ #スキンケア</em>') +
               phone(250, 0, 3, 330, 'linear-gradient(transparent 62%,rgba(0,0,0,.5)),url(' + IMG('jp-ref-busan-1.jpg') + ') center/cover', '팝업 · 방문형', 'creator_sample_B', '<b>【PR】</b> 韓国ブランドのポップアップに行ってきました！<br><em>#韓国コスメ #ポップアップ</em>') +
               phone(470, 260, 2, 280, 'linear-gradient(transparent 62%,rgba(0,0,0,.5)),url(' + IMG('jp-ref-selent-1.jpg') + ') center/cover', '패션 · 유상', 'creator_sample_C', '<b>【PR】</b> 毎日使えるバッグ。<br><em>#バッグ #今日のコーデ</em>')
@@ -362,7 +364,7 @@
           phone(250, 0, 3, 330, 'linear-gradient(160deg,#ffe0c2,#f7a86b 55%,#d9663b)', '올리브영 · 방문형', 'creator_sample_B', '<b>【PR】</b> ソウル旅行でオリーブヤングに行ってきました！購入品は…<br><em>#韓国旅行 #オリヤン</em>') +
           phone(470, 260, 2, 280, 'linear-gradient(160deg,#dcd3f5,#a690e0 55%,#6e55b8)', '팝업 · 방문형', 'creator_sample_C', '<b>【PR】</b> 聖水のポップアップへ。<br><em>#ソンス #韓国カフェ</em>')) +
         '</div>' +
-        '<div class="note">' + (T.casesInternal ? '내부 설명용 · 오른쪽 사진은 일본 인플루언서 플랫폼(인플러즈) 집행 사례이며 계정명은 가렸습니다. 외부 공유 금지.' : '오른쪽은 게시물 형태를 보여주는 화면 예시입니다. 실제 게시물과 결과는 상담 때 보여드립니다.') + '</div>' +
+        '<div class="note">' + (T.casesInternal ? '내부 설명용 · 오른쪽 사진은 일본 인플루언서 플랫폼(인플러즈) 집행 사례이며 계정명은 가렸습니다. 외부 공유 금지.' : (T.coverReal ? '오른쪽 사진은 일본 인플루언서 파트너사 집행 사례이며, 브랜드명과 계정명은 가렸습니다.' : '오른쪽은 게시물 형태를 보여주는 화면 예시입니다. 실제 게시물과 결과는 상담 때 보여드립니다.')) + '</div>' +
         foot() + '</div>';
     },
     /* 2 왜 일본 */
@@ -426,8 +428,8 @@
         return '<div class="jp-case' + (x.img ? ' real' : '') + '"><div class="tg">' + x.tag + '</div><b style="margin-top:8px">' + x.title + '</b><span>' + x.desc + '</span><div class="ph">' + ph + '</div><div class="rs">' + x.result + '</div></div>';
       }).join('');
       var intl = T.casesInternal ? '<div class="jp-int"><b>내부 설명용 · 외부 공유 금지</b><br>일본 인플루언서 플랫폼(인플러즈) 집행 사례입니다. 브랜올 집행 사례 아님</div>' : '';
-      var sub = T.casesInternal ? '상품별로 실제 일본 인플루언서 게시물이 어떻게 나오는지 보여주는 참고 사례입니다.' : '브랜올이 일본 인플루언서와 실제로 진행한 캠페인입니다.';
-      return page(9, 'CASE', T.casesInternal ? '상품별 집행 사례' : '진행 사례', sub, intl + '<div class="jp-cases">' + c + '</div>', 300).replace(intl + '<div class="jp-cases">', '<div class="jp-cases">').replace('<div class="jp-body"', intl + '<div class="jp-body"');
+      var sub = T.casesInternal ? '상품별로 실제 일본 인플루언서 게시물이 어떻게 나오는지 보여주는 참고 사례입니다.' : '일본 인플루언서 파트너사 집행 사례입니다. 브랜드명은 가렸습니다.';
+      return page(9, 'CASE', '상품별 집행 사례', sub, intl + '<div class="jp-cases">' + c + '</div>', 300).replace(intl + '<div class="jp-cases">', '<div class="jp-cases">').replace('<div class="jp-body"', intl + '<div class="jp-body"');
     },
     /* 10 FAQ + 상담 */
     function () {
@@ -479,7 +481,7 @@
       return mcard('REPORT', '결과 리포트', '게시물 링크와 반응 수치를 한 장으로 정리해 드립니다.', '<ol class="jm-steps">' + T.reportItems.map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('') + '</ol>');
     },
     function () {
-      return mcard('CASE', T.casesInternal ? '상품별 집행 사례' : '진행 사례', T.casesInternal ? '내부 설명용 · 외부 공유 금지. 일본 인플루언서 플랫폼(인플러즈) 집행 사례입니다.' : '', T.cases.map(function (x) { return '<div class="jm-case"><b>' + x.tag + '</b>' + x.title + ' · ' + x.desc + (x.img ? '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px">' + [1,2,3].map(function (n) { return '<img src="' + IMG('jp-ref-' + x.img + '-' + n + '.jpg') + '" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px">'; }).join('') + '</div>' : '') + '<div style="color:#d9452b;font-weight:800;margin-top:6px">' + x.result + '</div></div>'; }).join(''));
+      return mcard('CASE', '상품별 집행 사례', T.casesInternal ? '내부 설명용 · 외부 공유 금지. 일본 인플루언서 플랫폼(인플러즈) 집행 사례입니다.' : '일본 인플루언서 파트너사 집행 사례입니다. 브랜드명은 가렸습니다.', T.cases.map(function (x) { return '<div class="jm-case"><b>' + x.tag + '</b>' + x.title + ' · ' + x.desc + (x.img ? '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px">' + [1,2,3].map(function (n) { return '<img src="' + IMG('jp-ref-' + x.img + '-' + n + '.jpg') + '" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px">'; }).join('') + '</div>' : '') + '<div style="color:#d9452b;font-weight:800;margin-top:6px">' + x.result + '</div></div>'; }).join(''));
     },
     function () {
       var C = T.contact;
