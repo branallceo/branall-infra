@@ -293,3 +293,6 @@
   if (mobile.matches) { setCur(start); if (start > 1) setTimeout(function () { go(start); }, 50); }
   else go(start);
 })();
+
+/* 상담 신청 폼 (2026-12-20): 버튼과 폼은 assets/inquiry.js 에 있다. 문구를 바꾸면 아래 v= 값도 같이 바꾼다 */
+(function () { var s = document.createElement('script'); s.src = 'assets/inquiry.js?v=20261220a'; document.body.appendChild(s); })();
